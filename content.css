@@ -1,0 +1,155 @@
+/* Netflix-style Professional Subtitle Overlay */
+#subtitle-overlay-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 30px 50px 40px;
+    z-index: 2147483647 !important; /* En üst katman */
+    pointer-events: none;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+    font-family: 'Netflix Sans', 'Helvetica Neue', Arial, sans-serif;
+}
+
+#subtitle-overlay-container.hidden {
+    display: none;
+}
+
+.subtitle-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.subtitle-original {
+    background: rgba(20, 20, 20, 0.9);
+    color: rgba(255, 255, 255, 0.85);
+    padding: 6px 18px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    max-width: 1000px;
+    line-height: 1.4;
+    letter-spacing: 0.3px;
+    text-shadow: 
+        1px 1px 4px rgba(0, 0, 0, 0.9),
+        0 0 8px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.subtitle-original.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.subtitle-translation {
+    background: rgba(0, 0, 0, 0.92);
+    color: #FFFFFF;
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+    max-width: 1200px;
+    line-height: 1.5;
+    letter-spacing: 0.5px;
+    text-shadow: 
+        3px 3px 8px rgba(0, 0, 0, 1),
+        -1px -1px 4px rgba(0, 0, 0, 0.9),
+        0 0 16px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.subtitle-translation.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 3 satıra kadar göster (Netflix style) */
+.subtitle-translation,
+.subtitle-original {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-wrap: break-word;
+}
+
+/* Yüksek kontrast modu */
+body.subtitle-high-contrast .subtitle-translation {
+    background: rgba(0, 0, 0, 0.98);
+    color: #FFFF00;
+    font-weight: 900;
+    text-shadow: 
+        4px 4px 10px rgba(0, 0, 0, 1),
+        -2px -2px 6px rgba(0, 0, 0, 1);
+}
+
+/* Büyük yazı modu */
+body.subtitle-large-text .subtitle-translation {
+    font-size: 32px;
+    padding: 12px 30px;
+}
+
+body.subtitle-large-text .subtitle-original {
+    font-size: 18px;
+    padding: 8px 22px;
+}
+
+/* Küçük yazı modu */
+body.subtitle-small-text .subtitle-translation {
+    font-size: 20px;
+    padding: 8px 20px;
+}
+
+body.subtitle-small-text .subtitle-original {
+    font-size: 12px;
+    padding: 5px 16px;
+}
+
+/* Pozisyon: Üst */
+body.subtitle-position-top #subtitle-overlay-container {
+    bottom: auto;
+    top: 0;
+    padding: 60px 60px 40px;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent);
+}
+
+/* Pozisyon: Orta */
+body.subtitle-position-center #subtitle-overlay-container {
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 40px 60px;
+    background: none;
+}
+
+/* Animasyon: Fade out */
+.subtitle-original.fade-out,
+.subtitle-translation.fade-out {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+/* Minimal overlay gölgesi */
+#subtitle-overlay-container::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
